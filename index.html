@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>铝型材书桌设计器 · 在线 3D 设计与采购清单</title>
+<meta name="description" content="输入桌面板材和现场条件，在线设计铝型材书桌框架，实时 3D 预览、规则校验，并导出型材和五金件清单。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%AA%91%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#e6e9ec;--panel:#f5f6f7;--ink:#1d2329;--mute:#5d6872;--line:#c7cdd3;--acc:#8a3b24;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b2026;--panel:#242b32;--ink:#e8ecef;--mute:#9aa6b0;--line:#38424b;--acc:#e08a6c}}
+:root[data-theme="dark"]{--bg:#1b2026;--panel:#242b32;--ink:#e8ecef;--mute:#9aa6b0;--line:#38424b;--acc:#e08a6c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 "Songti SC","Noto Serif CJK SC",Georgia,serif}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0;height:100vh}
+#v{position:relative;min-height:0;height:100vh}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.tools{position:absolute;left:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap}
+button{font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:5px 12px;border-radius:4px;cursor:pointer}
+button.on{border-color:var(--acc);color:var(--acc)}
+button:focus-visible{outline:2px solid var(--acc)}
+.hint{position:absolute;left:12px;bottom:10px;color:var(--mute);font-size:12px}
+aside{background:var(--panel);border-left:1px solid var(--line);padding:18px 20px;overflow:auto;height:100vh;box-sizing:border-box}
+h1{font-size:19px;margin:0 0 4px}h2{font-size:14px;margin:18px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:3px 4px;text-align:left;border-bottom:1px solid var(--line)}td:last-child,th:last-child{text-align:right}
+p{margin:4px 0;color:var(--mute)}.pr{display:grid;grid-template-columns:1fr 70px;gap:4px 8px;align-items:center;margin:6px 0}.pr span{grid-column:1/3;font-size:12px;color:var(--mute)}.pr input[type=number]{font:inherit;width:70px;box-sizing:border-box;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:2px 4px}.row{display:flex;gap:6px;margin-top:8px}small{color:var(--mute);font-size:12px}.wrap.hide{grid-template-columns:minmax(0,1fr)}.wrap.hide aside{display:none}#gl{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;margin:8px 0}#gl label{cursor:pointer}#hl{display:grid;gap:3px 8px;margin:8px 0}#hl label{cursor:pointer}#dt td,#dt th{font-size:12px}#bl,#kf,#pq input{font:inherit;width:78px;box-sizing:border-box;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:2px 4px;border-radius:4px}#pq .pl{display:flex;gap:8px;align-items:center;margin:3px 0}#pq .pl span{flex:1;font-size:12px}#cp .sp{margin:6px 0;font-size:13px}#cp .bar{font-size:12px;color:var(--mute);margin-left:8px}#dn,#tp{font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:4px 6px;border-radius:4px;min-width:0;flex:1}#dl .it{display:flex;gap:6px;align-items:center;margin:4px 0}#dl .it span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.warn{border:1px solid #b7791f;border-radius:4px;padding:6px 8px;font-size:12px;color:#b7791f}.tg{position:absolute;right:0;top:50%;transform:translateY(-50%);width:24px;height:64px;padding:0;border-radius:6px 0 0 6px;border-right:0;font-size:22px;line-height:1;z-index:5}@media(max-width:820px){.tg{right:auto;left:50%;top:auto;bottom:14px;transform:translateX(-50%) rotate(90deg);border-radius:6px;border-right:1px solid var(--line)}}b{color:var(--ink)}
+@media(max-width:820px){.wrap{grid-template-columns:1fr;height:auto}#v{height:62vh}aside{height:auto;border-left:0;border-top:1px solid var(--line)}}
+</style></head><body>
+<div class="wrap"><div id="v"><div class="tools">
+<button id="b1" class="on">实木顶面</button><button id="b2">透视结构</button><button id="b3">俯视</button><button id="b4">正视</button><button id="b5">默认视角</button><button id="f0">一键居中</button><button id="f1">聚焦左端</button><button id="f2">聚焦中部</button><button id="f3">聚焦右端</button><button id="b6" class="on">标注</button><button id="b8">爆炸视图</button></div>
+<button id="tg" class="tg" aria-label="收起或展开参数面板" aria-expanded="true">›</button><div class="hint">拖动旋转 · 滚轮/双指缩放（以鼠标或手指所在位置为中心）· 双击放大 · 右键拖动平移 · 按 C 键或点“一键居中”回到桌子中心</div></div>
+<aside>
+<h1>北美樱桃木书桌</h1><p id="sum"></p><p>左端靠墙，右端紧邻柜子（深 600），后面靠墙。</p>
+<p class="warn">设计结果仅供参考，未做结构强度计算；装配前请自行核对尺寸和承重。</p>
+<h2>我的方案</h2>
+<div class="row"><input id="dn" type="text" placeholder="方案名称"><button id="ds">保存</button></div>
+<div id="dl"></div>
+<div class="row"><button id="dx">导出方案文件</button><button id="di">导入</button><button id="dsh">复制分享链接</button></div>
+<input type="file" id="df" accept=".json,application/json" hidden>
+<p id="dm">方案保存在本机浏览器里，不会上传。</p>
+<h2>模板</h2>
+<div class="row"><select id="tp"></select><button id="ta">应用</button></div>
+<h2>前置限制条件</h2>
+<p>先确认这一栏（板材和现场的硬条件）。下面所有参数的允许范围（括号内）都由这一栏算出，输入超出会被自动限制。</p>
+<div id="kc"></div><div class="row"><button id="rk">恢复默认</button></div>
+<h2>自定义参数</h2>
+<label style="display:block;margin:6px 0"><input type="checkbox" id="lk" checked> 立柱与纵梁两端平齐（立柱位置自动算；两块板且选了榉木条时，纵梁以拼缝为中心，中立柱在拼缝正下方，后下横档左右对称）</label>
+<div id="pu"></div><div class="row"><button id="al">纵梁对齐立柱外侧</button><button id="rp">恢复默认</button></div>
+<h2>榉木条（可选配件）</h2>
+<label style="display:block;margin:6px 0"><input type="checkbox" id="bs" checked> 立柱贴榉木条：两个宽面的左右两边各 1 条，每立柱 4 条，30×30</label>
+<div id="bp"></div>
+<label style="display:block;margin:4px 0"><input type="checkbox" id="bw" checked> 加 M6 平垫圈</label>
+<label style="display:block;margin:4px 0"><input type="checkbox" id="bg"> 沉孔加装饰木塞</label>
+<p style="margin:8px 0 2px">木条打孔表（孔位从木条下端量，孔在木条宽度正中）：</p><div id="dt"></div>
+<p>不勾选则立柱不贴木条，清单里也没有木条和相关螺丝、螺母。孔只开在木条上，铝型材不用钻孔。</p>
+<h2>抽屉柜（后期购买）</h2>
+<label style="display:block;margin:6px 0"><input type="checkbox" id="dcOn" checked> 显示抽屉柜</label>
+<div id="dc"></div><div class="row"><button id="dch">按抽屉柜调整桌高</button></div>
+<p>成品抽屉柜多为 70 高。会检查是否被纵梁、横梁、立柱、下横档挡住，并算出需要的立柱高度和桌高。</p>
+<h2>校验</h2>
+<div id="chk"></div>
+<h2>标注显示</h2>
+<div class="row"><button id="ga">全部显示</button><button id="gn">全部隐藏</button></div>
+<div id="gl"></div>
+<h2>铝型材清单（欧标）</h2>
+<table id="bom"><tr><th>规格 / 用途</th><th>数量×长度</th></tr></table>
+<p>所有型材壁厚统一 2.0 mm（欧标，槽宽 8）。</p>
+<h2>连接方式</h2>
+<div class="row"><button id="sa" class="on">方案 A：角码为主</button><button id="sb">方案 B：内置连接件</button></div>
+<label style="display:block;margin-top:8px"><input type="checkbox" id="hwv" checked> 3D 中显示五金件（总开关）</label>
+<p id="sdesc"></p><p>黑色 = 角码；青色 = 内置连接件（透视）；金色 = 滑块螺母，蓝色 = M6×20 螺丝（透视，默认隐藏）。每类五金件可在下面“五金件显示”里单独开关。</p>
+<h2>五金件显示</h2>
+<div class="row"><button id="ha">全部显示</button><button id="hn">全部隐藏</button></div>
+<div id="hl"></div>
+<h2>五金件（用量 / 建议采购）</h2>
+<table id="hw"><tr><th>名称 · 用在哪</th><th>用量 / 采购</th></tr></table>
+<p>滑块螺母和 T 型螺母是同一类零件（M6，配 3030 的 8 mm 槽），这里合并计数。建议采购含 10% 余量，角码和连接件多 2 个。</p>
+<p>桌面角码的木板一侧开长圆孔（沿进深方向），让樱桃木随湿度伸缩；16 mm 木螺丝不会穿透 30 mm 的板。立柱底端面要攻 M8 牙装脚杯。内置连接件的配套螺丝长度以所购件为准。</p>
+<h2>下料与报价</h2>
+<div class="row"><label>标准长度 <input id="bl" type="number" value="6000" min="1000" step="100"></label><label>锯口 <input id="kf" type="number" value="3" min="0" step="1"></label></div>
+<div id="cp"></div>
+<p>单价（可选，保存在本机浏览器）：</p><div id="pq"></div><p id="pt"></p>
+<div class="row"><button id="pe">导出单价</button><button id="pi">导入单价</button></div><input type="file" id="pf" accept=".json,application/json" hidden>
+<h2>装配步骤</h2>
+<ol id="as" style="padding-left:20px;margin:6px 0"></ol>
+<h2>导出</h2>
+<div class="row"><button id="ex">导出 CSV</button><button id="exx">导出 Excel</button><button id="exp">打印 / PDF 报告</button></div>
+<p id="exs">CSV 用 Excel / WPS 直接打开，含方案参数、型材清单（按规格汇总米数）和五金件清单。</p>
+<h2>主机（可选、可调）</h2>
+<label><input type="checkbox" id="pcOn" checked> 显示主机</label>
+<div id="pcc"></div>
+<div class="row"><button id="pl">靠左</button><button id="pm">居中</button><button id="pr">靠右</button></div>
+<p id="pcs"></p>
+<h2>设计说明</h2>
+<p><b>结构：</b>5 根 3090 立柱（30 厚朝前后，90 宽沿桌长）；前后纵梁 3060；横梁 5 根（左右两端 3090，其余 3060）；下横档 3060；型材壁厚统一 2.0 mm。</p>
+<p><b>横梁位置：</b>两端横梁在左右立柱上，一根在拼缝正下方，另两根取相邻横梁的中点。</p>
+<p><b>前纵梁风险：</b>前面没有中立柱，两腿间跨度大，装好后要实测下垂，偏软再换 3090。</p>
+<p><b>主机位：</b>前面没有挡腿，用上面的滑块调，会检查与立柱、下横档、柱子是否干涉。</p>
+<p><b>桌面固定：</b>桌面角码的木板一侧开长圆孔（沿进深方向），16 mm 木螺丝不穿透板。</p>
+<p style="margin-top:18px;font-size:12px">纯前端工具：方案只保存在你的浏览器里，分享链接把方案编码在网址中，不经过服务器。</p></aside></div>
+<noscript>需要启用 JavaScript 才能使用本工具。</noscript>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="engine.js"></script>
+<script>
+(function(){
+var host=document.getElementById('v'),R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));host.appendChild(R.domElement);
+var S=new THREE.Scene(),C=new THREE.PerspectiveCamera(35,1,20,60000);
+S.add(new THREE.HemisphereLight(0xffffff,0x8a8f94,.9));
+var dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(1500,3000,2500);S.add(dl);
+var TH=30,H=750,LW=1605,RW=1380,D=600,NX=183,NY=240;
+// 木纹
+function wood(base,seed){var c=document.createElement('canvas');c.width=1024;c.height=256;var g=c.getContext('2d');g.fillStyle=base;g.fillRect(0,0,1024,256);
+var s=seed;function r(){s=(s*9301+49297)%233280;return s/233280}
+for(var i=0;i<90;i++){var y=r()*256,a=r()*8+2,f=r()*.02+.005,p=r()*6;g.strokeStyle='rgba('+(60+r()*30|0)+',20,10,'+(.05+r()*.12)+')';g.lineWidth=.6+r()*1.8;g.beginPath();for(var x=0;x<=1024;x+=16){var yy=y+Math.sin(x*f+p)*a;x?g.lineTo(x,yy):g.moveTo(x,yy)}g.stroke()}
+var t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/1500,1/500);return t}
+function board(pts,x0,col,seed){var sh=new THREE.Shape();sh.moveTo(pts[0][0],pts[0][1]);for(var i=1;i<pts.length;i++)sh.lineTo(pts[i][0],pts[i][1]);
+var g=new THREE.ExtrudeGeometry(sh,{depth:TH,bevelEnabled:false});
+var m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:wood(col,seed),roughness:.55}));
+m.rotation.x=-Math.PI/2;m.position.set(x0,H-TH,0);
+var e=new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:0x3a1a10}));m.add(e);return m}
+var top=new THREE.Group();
+top.add(board([[0,0],[LW,0],[LW,D],[NX,D],[NX,D-NY],[0,D-NY]],0,'#a8573a',7));
+if(RW>0)top.add(board([[0,0],[RW,0],[RW,D],[0,D]],LW,'#b4633f',31));
+S.add(top);
+// 柱子
+var col=new THREE.Mesh(new THREE.BoxGeometry(NX,H+200,NY),new THREE.MeshStandardMaterial({color:0x9a9a96,transparent:true,opacity:.55}));
+col.position.set(NX/2,(H+200)/2,-(D-NY/2));S.add(col);
+// 地面
+var gr=new THREE.GridHelper(4600,23,0x888f96,0xaab0b6);gr.position.set(1492,0,-300);S.add(gr);
+var al=new THREE.MeshStandardMaterial({color:0xcdd1d6,metalness:.6,roughness:.38,flatShading:true}),sl=new THREE.MeshStandardMaterial({color:0x2a2f34});
+var frame=new THREE.Group();S.add(frame);var bom={};
+var PSH={},PGE={};
+function pshape(a,b){var k=a+'x'+b;if(PSH[k])return PSH[k];var nx=Math.round(a/30),ny=Math.round(b/30),s=new THREE.Shape(),hw=a/2,hh=b/2;
+function side(sx,sy,tx,ty,n,len){var vx=-ty,vy=tx;for(var i=0;i<n;i++){var c=15+30*i;[[c-4,0],[c-4,2],[c-8.25,2],[c-8.25,5.5],[c-4,9.5],[c+4,9.5],[c+8.25,5.5],[c+8.25,2],[c+4,2],[c+4,0]].forEach(function(q){s.lineTo(sx+tx*q[0]+vx*q[1],sy+ty*q[0]+vy*q[1])})}s.lineTo(sx+tx*len,sy+ty*len)}
+s.moveTo(-hw,-hh);side(-hw,-hh,1,0,nx,a);side(hw,-hh,0,1,ny,b);side(hw,hh,-1,0,nx,a);side(-hw,hh,0,-1,ny,b);
+for(var i=0;i<nx;i++)for(var j=0;j<ny;j++){var h=new THREE.Path();h.absarc(-hw+15+30*i,-hh+15+30*j,3.4,0,Math.PI*2,true);s.holes.push(h)}
+return PSH[k]=s}
+function pgeo(a,b,L){var k=a+'x'+b+'x'+L;if(PGE[k])return PGE[k];var g=new THREE.ExtrudeGeometry(pshape(a,b),{depth:L,bevelEnabled:false,curveSegments:10});g.translate(0,0,-L/2);return PGE[k]=g}
+function prof(a,b,L,axis,x,y,z,tag){var g=new THREE.Group();g.add(new THREE.Mesh(pgeo(a,b,L),al));
+if(axis==='x')g.rotation.y=Math.PI/2;if(axis==='y')g.rotation.x=Math.PI/2;
+g.position.set(x,y,z);g.userData={tag:tag,b:[x,y,z]};frame.add(g);var k=tag+'|'+L;bom[k]=(bom[k]||0)+1}
+var P={x0:245,RL:2710,xL:290,xM:1600,xR:2910,sh:150},K={LW:1605,RW:1380,D:600,TH:30,H:760,NX:183,NY:240,CW:600,CH:2400},P0=JSON.parse(JSON.stringify(P)),K0=JSON.parse(JSON.stringify(K));
+var LG=660,fx=[],legs=[],BX=[],cabL=null,LNK=1,sp=function(n){return Math.ceil(n*1.1)},hw=document.getElementById('hw'),bt=document.getElementById('bom');
+function clr(g){while(g.children.length)g.remove(g.children[0])}
+function build(){
+var st=Eng.normalize(collect());pushBack(st);LAST={st:st,d:Eng.derive(st)};var d=LAST.d;
+TH=K.TH;H=K.H;LW=K.LW;RW=K.RW;D=K.D;NX=K.NX;NY=K.NY;
+var W=d.W,zf=d.zf,zb=d.zb,zm=d.zm,BL=d.BL,a1=d.a1,a2=d.a2;LG=d.LG;
+clr(top);top.add(board([[0,0],[LW,0],[LW,D],[NX,D],[NX,D-NY],[0,D-NY]],0,'#a8573a',7));top.add(board([[0,0],[RW,0],[RW,D],[0,D]],LW,'#b4633f',31));
+col.geometry.dispose();col.geometry=new THREE.BoxGeometry(Math.max(1,NX),H+200,Math.max(1,NY));col.position.set(NX/2,(H+200)/2,-(D-NY/2));col.visible=NX>0&&NY>0;
+wl.position.set(W/2,750,-D-3);wl.scale.x=(W+800)/3700;wl2.position.z=-D/2;wl2.scale.x=(D+800)/1400;clr(cab);cab.add(new THREE.Mesh(new THREE.BoxGeometry(K.CW,K.CH,600),new THREE.MeshStandardMaterial({color:0x8d8a84,transparent:true,opacity:.4,depthWrite:false})));cab.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(K.CW,K.CH,600)),new THREE.LineBasicMaterial({color:0x6b6862})));cab.children.forEach(function(c){c.position.y=K.CH/2});cab.position.set(W+K.CW/2,0,-300);
+clr(frame);bom={};
+legs=d.legs;fx=d.fx;d.members.forEach(function(q){prof(q.a,q.b,q.L,q.axis,q.x,q.y,q.z,q.tag)});d.strips.forEach(function(q){var m=new THREE.Mesh(new THREE.BoxGeometry(30,q.L,30),mBeech);m.position.set(q.x,q.y,q.z);m.userData={tag:'3090 立柱',b:[q.x,q.y,q.z]};frame.add(m)});bom=d.bom;
+while(bt.rows.length>1)bt.deleteRow(1);Object.keys(bom).forEach(function(k){var q=k.split('|'),tr=document.createElement('tr');tr.innerHTML='<td>'+q[0]+'</td><td>'+bom[k]+' × '+q[1]+'</td>';bt.appendChild(tr)});
+BX=d.obstacles;
+GN.forEach(function(n){if(n!=='墙 / 柜子')clr(GR[n])});
+G('桌面尺寸');if(RW>0){dm([0,H,60],[LW,H,60],String(LW));dm([LW,H,60],[W,H,60],String(RW))}dm([0,H,170],[W,H,170],'总长 '+W);
+dm([W-85,H+1,0],[W-85,H+1,-D],'进深 '+D);dm([0,H+1,-(D-NY)],[NX,H+1,-(D-NY)],String(NX));dm([NX,H+1,-(D-NY)],[NX,H+1,-D],String(NY));
+dm([60,H-TH,120],[60,H,120],'板厚 '+TH);dm([130,0,170],[130,H,170],'桌高 '+H);
+G('支撑框间距');dm([0,0,170],[P.xL,0,170],String(P.xL));dm([P.xL,0,170],[P.xM,0,170],String(P.xM-P.xL));dm([P.xM,0,170],[P.xR,0,170],String(P.xR-P.xM));dm([P.xR,0,170],[W,0,170],String(W-P.xR));
+G('立柱 3090');dm([P.xR+55,0,zf],[P.xR+55,LG,zf],'立柱 '+LG);lb('3090 立柱 ×5 · L'+LG,P.xL,330,150);
+G('前纵梁 3060');lb('3060 纵梁(前) ×1 · L'+P.RL,800,LG+30,90);G('后纵梁 3060');lb('3060 纵梁(后) ×1 · L'+P.RL,800,LG+30,zb+70);
+G('横梁 3060 / 3090');lb('3060 横梁 ×3 · L'+BL,d.fx[2],LG-70,zm);lb('3090 横梁 ×2（左右两端）· L'+BL,P.xL,LG-100,zm);
+G('后下横档 3060');lb('3060 下横档 ×2 · L'+a1+' / L'+a2,900,P.sh,zb+70);
+G('进深下横档 3060');lb('3060 下横档 ×2 · L'+BL,P.xR,P.sh-50,zm);
+G('榉木条孔位');(function(){var q=d.strips.filter(function(s){return s.face==='外面'})[0];if(!q)return;var Bn=Math.min(st.B.n,q.holes.length>>1),m=q.holes.length,zz=q.z+q.sgn*(15+12),lo=[q.y0].concat(q.holes.slice(0,Bn)),hi=q.holes.slice(m-Bn).concat([q.y1]);[lo,hi].forEach(function(pts){for(var i=0;i<pts.length-1;i++)dm([q.x,pts[i],zz],[q.x,pts[i+1],zz],String(Math.round((pts[i+1]-pts[i])*10)/10))})})();
+if(cabL)GR['墙 / 柜子'].remove(cabL);G('墙 / 柜子');lb('靠墙柜（到顶）',W+K.CW/2,1500,-300);cabL=cg.children[cg.children.length-1];
+mkGL();buildHW();renderHW();if(typeof calcPlan==='function'&&document.getElementById('bl'))calcPlan();dcUpd();document.getElementById('sum').textContent='总长 '+W+' × 深 '+D+' × 高 '+H+' mm';if(typeof rows!=='undefined'&&rows[0][5])rows.forEach(function(r){r[5](PS[r[1]])});else if(pcs)upd();
+}
+function chkRender(){var st=LAST.st;st.dc=dcOn.checked?1:0;var r=Eng.check(st,LAST.d);if(r.need)DCS.need=r.need;var bx=document.getElementById('chk');bx.innerHTML='';r.list.forEach(function(q){var d=document.createElement('div');d.style.cssText='font-size:13px;margin:3px 0;color:'+(q[0]==='x'?'#d0401a':q[0]==='w'?'#b7791f':'var(--mute)');d.textContent=(q[0]==='x'?'✗ ':q[0]==='w'?'⚠ ':'✓ ')+q[1];bx.appendChild(d)})}
+// 墙与主机
+var wl=new THREE.Mesh(new THREE.PlaneGeometry(3700,1500),new THREE.MeshBasicMaterial({color:0xaaa59b,transparent:true,opacity:.28,side:THREE.DoubleSide,depthWrite:false}));wl.position.set(1492,750,-603);S.add(wl);
+var wl2=new THREE.Mesh(new THREE.PlaneGeometry(1400,1500),new THREE.MeshBasicMaterial({color:0xaaa59b,transparent:true,opacity:.28,side:THREE.DoubleSide,depthWrite:false}));wl2.rotation.y=Math.PI/2;wl2.position.set(-3,750,-300);S.add(wl2);
+var cab=new THREE.Group();cab.add(new THREE.Mesh(new THREE.BoxGeometry(600,2000,600),new THREE.MeshStandardMaterial({color:0x8d8a84,transparent:true,opacity:.4,depthWrite:false})));cab.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(600,2000,600)),new THREE.LineBasicMaterial({color:0x6b6862})));S.add(cab);var dcm=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({color:0xb08a5a,transparent:true,opacity:.6}));S.add(dcm);var DCS={w:450,d:440,h:700,x:1276,z:300},dcl=null;
+var pc=new THREE.Mesh(new THREE.BoxGeometry(220,470,420),new THREE.MeshStandardMaterial({color:0x555c63,transparent:true,opacity:.55}));pc.position.set(2250,235,-300);S.add(pc);
+// 标注
+var DG=new THREE.Group();S.add(DG);var GR={},GN=[],cg=DG;function G(n){if(!GR[n]){GR[n]=new THREE.Group();DG.add(GR[n]);GN.push(n)}cg=GR[n]}
+function tx(t,col,k){var c=document.createElement('canvas');c.width=512;c.height=96;var g=c.getContext('2d');g.font='bold 40px "Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif';var w=Math.min(504,g.measureText(t).width+28);g.fillStyle='rgba(255,255,255,.93)';g.fillRect(256-w/2,10,w,76);g.strokeStyle=col;g.lineWidth=4;g.strokeRect(256-w/2,10,w,76);g.fillStyle='#1d2329';g.textAlign='center';g.textBaseline='middle';g.fillText(t,256,49);var s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false,transparent:true}));s.scale.set(512*k,96*k,1);s.renderOrder=10;return s}
+var LM=function(c){return new THREE.LineBasicMaterial({color:c,depthTest:false,transparent:true})};
+function dm(a,b,t){var A=new THREE.Vector3(a[0],a[1],a[2]),B=new THREE.Vector3(b[0],b[1],b[2]),d=B.clone().sub(A).normalize(),p=Math.abs(d.y)>.9?new THREE.Vector3(1,0,0):new THREE.Vector3(0,1,0);p.multiplyScalar(22);
+var ls=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints([A,B,A.clone().add(p),A.clone().sub(p),B.clone().add(p),B.clone().sub(p)]),LM(0xd0401a));ls.renderOrder=9;cg.add(ls);
+var s=tx(t,'#d0401a',1.35);s.position.copy(A.clone().add(B).multiplyScalar(.5));cg.add(s)}
+function lb(t,x,y,z){var s=tx(t,'#1f5fbf',1.15);s.position.set(x,y,z);cg.add(s)}
+G('墙 / 柜子');lb('后墙',1492,1100,-600);lb('左墙',0,1100,-300);lb('柱子',100,H+260,-480);
+// 主机：可选、可调
+var PS={W:220,D:420,Hh:470,X:2235,Z:300},pcl=null,pcs=document.getElementById('pcs'),pcOn=document.getElementById('pcOn');
+function ov(a,b){return a[0]<b[1]&&b[0]<a[1]}
+function upd(){pc.scale.set(PS.W/220,PS.Hh/470,PS.D/420);pc.position.set(PS.X,PS.Hh/2,-PS.Z);pc.visible=pcOn.checked;
+if(pcl)DG.remove(pcl);pcl=tx('主机 '+PS.W+'×'+PS.D+'×'+PS.Hh,'#555a60',1.15);pcl.position.set(PS.X,PS.Hh+70,-PS.Z);pcl.visible=pcOn.checked;DG.add(pcl);
+var bx=[PS.X-PS.W/2,PS.X+PS.W/2],bz=[-PS.Z-PS.D/2,-PS.Z+PS.D/2],by=[0,PS.Hh],hit=[];
+BX.forEach(function(q){if(ov(bx,q[1])&&ov(by,q[2])&&ov(bz,q[3])&&hit.indexOf(q[0])<0)hit.push(q[0])});
+if(bx[0]<0||bx[1]>LW+RW)hit.push('超出桌面左右范围');if(bz[0]<-D)hit.push('顶到墙');
+var gap=D-(PS.Z+PS.D/2),fr=PS.Z-PS.D/2;
+if(hit.length){pcs.textContent='✗ 干涉：'+hit.join('、');pcs.style.color='#d0401a'}else{pcs.textContent='✓ 无干涉。机箱背面距墙 '+gap+' mm，正面'+(fr>=0?'缩进桌沿 '+fr:'伸出桌沿 '+(-fr))+' mm。';pcs.style.color=''}}
+var rows=[['宽 W','W',150,400,5],['深 D','D',300,520,5],['高 H','Hh',250,600,5],['左右位置（中心距桌面左端）','X',0,2985,5],['前后位置（中心距桌面前沿）','Z',0,600,5]],box=document.getElementById('pcc');
+rows.forEach(function(r){var d=document.createElement('div');d.className='pr';var s=document.createElement('span');s.textContent=r[0];var rg=document.createElement('input');rg.type='range';var nb=document.createElement('input');nb.type='number';[rg,nb].forEach(function(e){e.min=r[2];e.max=r[3];e.step=r[4]});
+function sync(v){var L=lim('pc_'+r[1],r);PS[r[1]]=Math.max(L[0],Math.min(L[1],+v||0));rg.min=nb.min=L[0];rg.max=nb.max=L[1];rg.value=nb.value=PS[r[1]];upd()}
+rg.oninput=function(){sync(rg.value)};nb.onchange=function(){sync(nb.value)};rg.value=nb.value=PS[r[1]];d.appendChild(s);d.appendChild(rg);d.appendChild(nb);box.appendChild(d);r.push(sync)});
+function place(x){rows[3][5](x);rows[4][5](300)}
+document.getElementById('pl').onclick=function(){place(520)};document.getElementById('pm').onclick=function(){place(1492)};document.getElementById('pr').onclick=function(){place(2235)};
+pcOn.onchange=upd;upd();
+var gl=document.getElementById('gl');function mkGL(){GN.forEach(function(n){if(gl.querySelector('input[data-g="'+n+'"]'))return;var l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=true;c.dataset.g=n;c.onchange=function(){GR[n].visible=c.checked};l.appendChild(c);l.appendChild(document.createTextNode(' '+n));gl.appendChild(l)})}
+function gall(v){GN.forEach(function(n){GR[n].visible=v});[].forEach.call(gl.querySelectorAll('input'),function(c){c.checked=v});if(v){DG.visible=true;b[5].classList.add('on')}}
+document.getElementById('ga').onclick=function(){gall(true)};document.getElementById('gn').onclick=function(){gall(false)};
+var HW=new THREE.Group(),scheme='A';S.add(HW);
+var mBr=new THREE.MeshStandardMaterial({color:0xe0842c}),mCn=new THREE.MeshBasicMaterial({color:0x14b8b8,depthTest:false,transparent:true,opacity:.9});
+var HGN=['brk','tbk','con','nut','scr','s20','wsc','sst','wsh','plg','ft','cap'],HGL={brk:'结构角码',tbk:'桌面固定角码',con:'内置连接件（方案 B）',nut:'M6 滑块螺母（透视）',scr:'M6×16 内六角螺丝头',s20:'M6×20 螺丝（透视）',wsc:'ST4.2 木螺丝',sst:'榉木条螺丝 M6（沉孔）',wsh:'榉木条垫圈 M6',plg:'沉孔木塞（可选）',ft:'M8 脚杯',cap:'3060 端盖'},HGR={},HWc={};
+HGN.forEach(function(k){HGR[k]=new THREE.Group();HW.add(HGR[k])});HGR.nut.visible=false;HGR.s20.visible=false;
+var mBk=new THREE.MeshStandardMaterial({color:0x2d3236,metalness:.5,roughness:.5}),mSc=new THREE.MeshStandardMaterial({color:0x9aa1a8,metalness:.8,roughness:.3}),mSk=new THREE.MeshBasicMaterial({color:0x0d0f10}),mRub=new THREE.MeshStandardMaterial({color:0x1b1d1f,roughness:.9}),mCap=new THREE.MeshStandardMaterial({color:0x22262a,roughness:.7}),mNut=new THREE.MeshBasicMaterial({color:0xd4a017,depthTest:false,transparent:true,opacity:.95}),mS20=new THREE.MeshBasicMaterial({color:0x5b9bff,depthTest:false,transparent:true,opacity:.95});
+function cnt(k){HWc[k]=(HWc[k]||0)+1}
+function AX(v){return v[0]?0:v[1]?1:2}
+var BG=null;
+function bkGeo(){if(BG)return BG;var L=28;
+function arm(slot){var sh=new THREE.Shape();sh.moveTo(0,-13);sh.lineTo(24,-13);sh.quadraticCurveTo(L,-13,L,-9);sh.lineTo(L,9);sh.quadraticCurveTo(L,13,24,13);sh.lineTo(0,13);sh.closePath();var ho=new THREE.Path();if(slot)ho.absellipse(15,0,5,2.6,0,Math.PI*2,true);else ho.absarc(15,0,3.4,0,Math.PI*2,true);sh.holes.push(ho);
+var a=new THREE.ExtrudeGeometry(sh,{depth:3,bevelEnabled:true,bevelThickness:.5,bevelSize:.5,bevelSegments:2,curveSegments:6});a.rotateX(-Math.PI/2);a.translate(0,.5,0);return a}
+var a=arm(0),a2=arm(1),b=arm(0);b.rotateZ(Math.PI/2);b.translate(4,0,0);
+var tr=new THREE.Shape();tr.moveTo(0,0);tr.lineTo(14,0);tr.lineTo(0,14);tr.closePath();var gs=new THREE.ExtrudeGeometry(tr,{depth:5,bevelEnabled:true,bevelThickness:.4,bevelSize:.4,bevelSegments:1});gs.translate(4,4,-2.5);
+return BG={a:a,a2:a2,b:b,g:gs,head:new THREE.CylinderGeometry(4.6,5,3.5,18),wash:new THREE.CylinderGeometry(6.2,6.2,1,18),sock:new THREE.CylinderGeometry(2.4,2.4,.3,6),wh:new THREE.CylinderGeometry(3.6,3.2,2.2,14),n1:new THREE.BoxGeometry(11,4.5,16),n2:new THREE.BoxGeometry(4.5,11,16)}}
+function bk(C,e1,e2,l,cat,wood){cnt(cat);cnt('b_'+cat);cnt(wood?'tbk':'brk');var G=bkGeo(),c=[e1[1]*e2[2]-e1[2]*e2[1],e1[2]*e2[0]-e1[0]*e2[2],e1[0]*e2[1]-e1[1]*e2[0]],lv=l;if(c[0]*l[0]+c[1]*l[1]+c[2]*l[2]<0)lv=[-l[0],-l[1],-l[2]];
+function grp(k){var g=new THREE.Group();g.matrixAutoUpdate=false;g.matrix.makeBasis(new THREE.Vector3(e1[0],e1[1],e1[2]),new THREE.Vector3(e2[0],e2[1],e2[2]),new THREE.Vector3(lv[0],lv[1],lv[2])).setPosition(new THREE.Vector3(C[0],C[1],C[2]));HGR[k].add(g);return g}
+function m(g,geo,mat,x,y,z,rz,ro){var o=new THREE.Mesh(geo,mat);o.position.set(x,y,z);if(rz)o.rotation.z=Math.PI/2;if(ro)o.renderOrder=ro;g.add(o)}
+var gb=grp(wood?'tbk':'brk');m(gb,wood?G.a2:G.a,mBk,0,0,0);m(gb,G.b,mBk,0,0,0);m(gb,G.g,mBk,0,0,0);
+var gs=grp('scr'),gn=grp('nut');
+m(gs,G.wash,mSc,4.5,15,0,1);m(gs,G.head,mSc,6.75,15,0,1);m(gs,G.sock,mSk,8.6,15,0,1);cnt('scr');m(gn,G.n2,mNut,-2.5,15,0,0,8);cnt('nut');
+if(wood){var gw=grp('wsc');m(gw,G.wh,mSc,15,5.1,0);cnt('wsc')}
+else{m(gs,G.wash,mSc,15,4.5,0);m(gs,G.head,mSc,15,6.75,0);m(gs,G.sock,mSk,15,8.6,0);cnt('scr');m(gn,G.n1,mNut,15,-2.5,0,0,8);cnt('nut')}}
+function cn(J,d,cat){cnt(cat);cnt('c_'+cat);cnt('con');cnt('nut');cnt('s20');var ax=AX(d);
+function at(k){return[J[0]+d[0]*k,J[1]+d[1]*k,J[2]+d[2]*k]}
+function put(g,geo,mat,k,rot){var p=at(k),o=new THREE.Mesh(geo,mat);o.position.set(p[0],p[1],p[2]);if(rot===0)o.rotation.z=Math.PI/2;if(rot===2)o.rotation.x=Math.PI/2;o.renderOrder=8;HGR[g].add(o)}
+var sz=[12,12,12],nz=[11,11,11];nz[ax]=4.5;
+put('con',new THREE.BoxGeometry(sz[0],sz[1],sz[2]),mCn,8);put('nut',new THREE.BoxGeometry(nz[0],nz[1],nz[2]),mNut,-3);put('s20',new THREE.CylinderGeometry(3,3,20,8),mS20,6,ax===1?-1:ax)}
+function sst(it){var x=it.x,y=it.y,z=it.z,sg=it.sgn,cbd=it.cbd,tw=it.wash?1.6:0;cnt('sst');cnt('nut');
+if(!it.plug){var o=new THREE.Mesh(new THREE.CylinderGeometry(it.cb/2,it.cb/2,.4,22),mSk);o.rotation.x=Math.PI/2;o.position.set(x,y,z+sg*.05);HGR.sst.add(o)}
+if(it.wash){cnt('wsh');var w=new THREE.Mesh(new THREE.CylinderGeometry(6.2,6.2,tw,18),mSc);w.rotation.x=Math.PI/2;w.position.set(x,y,z-sg*(cbd-tw/2));HGR.wsh.add(w)}
+var h=new THREE.Mesh(new THREE.CylinderGeometry(5,5,6,18),mSc);h.rotation.x=Math.PI/2;h.position.set(x,y,z-sg*(cbd-tw-3));HGR.sst.add(h);
+if(it.plug){cnt('plg');var p=new THREE.Mesh(new THREE.CylinderGeometry(it.cb/2-.2,it.cb/2-.2,2,22),mBeech);p.rotation.x=Math.PI/2;p.position.set(x,y,z-sg*1);HGR.plg.add(p)}
+var n=new THREE.Mesh(new THREE.BoxGeometry(16,11,4.5),mNut);n.position.set(x,y,z-sg*34.5);n.renderOrder=8;HGR.nut.add(n)}
+function foot(x,z){cnt('ft');var g=HGR.ft,o=new THREE.Mesh(new THREE.CylinderGeometry(18,20,6,24),mRub);o.position.set(x,3,z);g.add(o);var s=new THREE.Mesh(new THREE.SphereGeometry(7,12,8),mSc);s.position.set(x,9,z);g.add(s)}
+function cap(x,z,dx){cnt('cap');var o=new THREE.Mesh(new THREE.BoxGeometry(3,56,26),mCap);o.position.set(x+dx*1.5,LG+30,z);HGR.cap.add(o)}
+function buildHW(){HGN.forEach(function(k){clr(HGR[k])});HWc={};var st=LAST.st;st.S=scheme;var res=Eng.hardware(st,LAST.d);
+res.items.forEach(function(it){if(it.t==='bk')bk(it.C,it.e1,it.e2,it.l,it.cat,it.wood);else if(it.t==='cn')cn(it.J,it.d,it.cat);else if(it.t==='foot')foot(it.x,it.z);else if(it.t==='sst')sst(it);else cap(it.x,it.z,it.dx)});HWd=HWc;HWc=res.counts}
+var IC={wsh:'<circle cx="20" cy="20" r="12" fill="#9aa1a8" stroke="currentColor"/><circle cx="20" cy="20" r="5" fill="#333"/>',plg:'<circle cx="20" cy="20" r="11" fill="#d9b98c" stroke="currentColor"/>',brk:'<path d="M6 6h7v21h21v7H6z" fill="#2d3236" stroke="currentColor"/><circle cx="9.5" cy="13" r="2" fill="#9aa"/><circle cx="24" cy="30.5" r="2" fill="#9aa"/>',con:'<rect x="5" y="13" width="30" height="14" rx="2" fill="#8d96a0" stroke="currentColor"/><circle cx="20" cy="20" r="4" fill="#333"/><path d="M8 20h5M27 20h5" stroke="currentColor"/>',nut:'<path d="M7 28h26l-5-12H12z" fill="#b9bec4" stroke="currentColor"/><circle cx="20" cy="22" r="3.2" fill="#333"/><path d="M16 16q4-6 8 0" fill="none" stroke="currentColor"/>',scr:'<rect x="8" y="6" width="24" height="9" rx="2" fill="#4a5058" stroke="currentColor"/><path d="M16 10.5h8" stroke="#ddd"/><rect x="15" y="15" width="10" height="20" fill="#8d949b" stroke="currentColor"/><path d="M15 20h10M15 25h10M15 30h10" stroke="currentColor" opacity=".6"/>',wsc:'<rect x="10" y="6" width="20" height="5" rx="1" fill="#8a6d3b" stroke="currentColor"/><path d="M15 15l10 3-10 3 10 3-10 3 10 3" fill="none" stroke="currentColor"/><path d="M20 11v24" stroke="currentColor" opacity=".5"/>',ft:'<rect x="17" y="5" width="6" height="22" fill="#9aa1a8" stroke="currentColor"/><circle cx="20" cy="29" r="3.5" fill="#555"/><ellipse cx="20" cy="34" rx="13" ry="4" fill="#2d3236" stroke="currentColor"/>',cap:'<rect x="7" y="9" width="26" height="22" rx="3" fill="#2d3236" stroke="currentColor"/><rect x="13" y="14" width="14" height="12" rx="2" fill="none" stroke="#888"/>'};
+var ICN=null,HWR=[];
+function mk(geo,mat,x,y,z){var o=new THREE.Mesh(geo,mat);o.position.set(x,y,z);return o}
+function bkModel(wood){var G=bkGeo(),g=new THREE.Group();g.add(mk(wood?G.a2:G.a,mBk,0,0,0));g.add(mk(G.b,mBk,0,0,0));g.add(mk(G.g,mBk,0,0,0));
+var hb=mk(G.head,mSc,6.75,15,0);hb.rotation.z=Math.PI/2;g.add(hb);var wb=mk(G.wash,mSc,4.5,15,0);wb.rotation.z=Math.PI/2;g.add(wb);var sb=mk(G.sock,mSk,8.6,15,0);sb.rotation.z=Math.PI/2;g.add(sb);
+if(wood)g.add(mk(G.wh,mSc,15,5.1,0));else{g.add(mk(G.wash,mSc,15,4.5,0));g.add(mk(G.head,mSc,15,6.75,0));g.add(mk(G.sock,mSk,15,8.6,0))}return g}
+function scrM(len){var g=new THREE.Group();g.add(mk(new THREE.CylinderGeometry(5,5,3.5,24),mSc,0,1.75,0));g.add(mk(new THREE.CylinderGeometry(2.4,2.4,.4,6),mSk,0,3.6,0));g.add(mk(new THREE.CylinderGeometry(3,3,len,16),mSc,0,-len/2,0));for(var i=0;i<len/1.3;i++)g.add(mk(new THREE.CylinderGeometry(3.25,3.25,.55,16),mSc,0,-.8-i*1.3,0));return g}
+function wscM(){var g=new THREE.Group();g.add(mk(new THREE.CylinderGeometry(3.6,3.2,2.2,20),mSc,0,1.1,0));g.add(mk(new THREE.CylinderGeometry(2,.9,16,12),mSc,0,-8,0));for(var i=0;i<10;i++){var r=2.7-i*.16;g.add(mk(new THREE.CylinderGeometry(r,r,.5,12),mSc,0,-1.2-i*1.45,0))}return g}
+function ftM(){var g=new THREE.Group();g.add(mk(new THREE.CylinderGeometry(22,24,6,28),mRub,0,3,0));g.add(mk(new THREE.SphereGeometry(7,16,10),mSc,0,10,0));g.add(mk(new THREE.CylinderGeometry(4,4,30,14),mSc,0,25,0));for(var i=0;i<20;i++)g.add(mk(new THREE.CylinderGeometry(4.3,4.3,.6,14),mSc,0,13+i*1.4,0));g.add(mk(new THREE.CylinderGeometry(6.8,6.8,5,6),mSc,0,18,0));return g}
+function nutM(){var sh=new THREE.Shape();sh.moveTo(-8,-5.5);sh.lineTo(8,-5.5);sh.lineTo(8,5.5);sh.lineTo(-8,5.5);sh.closePath();var ho=new THREE.Path();ho.absarc(0,0,3,0,Math.PI*2,true);sh.holes.push(ho);var geo=new THREE.ExtrudeGeometry(sh,{depth:4,bevelEnabled:true,bevelThickness:.6,bevelSize:.6,bevelSegments:2,curveSegments:12});geo.rotateX(-Math.PI/2);var g=new THREE.Group();g.add(new THREE.Mesh(geo,mSc));g.add(mk(new THREE.SphereGeometry(1.6,10,8),mSc,-6.2,5,0));g.add(mk(new THREE.SphereGeometry(1.6,10,8),mSc,6.2,5,0));return g}
+function conM(){var g=new THREE.Group(),m=new THREE.MeshStandardMaterial({color:0xb4b9bf,metalness:.7,roughness:.4});g.add(mk(new THREE.BoxGeometry(22,6,14),m,11,3,0));g.add(mk(new THREE.BoxGeometry(6,22,14),m,3,11,0));g.add(mk(new THREE.CylinderGeometry(2.8,2.8,.4,16),mSk,15,6.1,0));var d=mk(new THREE.CylinderGeometry(2.8,2.8,.4,16),mSk,6.1,15,0);d.rotation.z=Math.PI/2;g.add(d);return g}
+function rr(w,h,r){var s=new THREE.Shape(),x=w/2,y=h/2;s.moveTo(-x+r,-y);s.lineTo(x-r,-y);s.quadraticCurveTo(x,-y,x,-y+r);s.lineTo(x,y-r);s.quadraticCurveTo(x,y,x-r,y);s.lineTo(-x+r,y);s.quadraticCurveTo(-x,y,-x,y-r);s.lineTo(-x,-y+r);s.quadraticCurveTo(-x,-y,-x+r,-y);return s}
+function capM(){var g=new THREE.Group(),o=new THREE.Mesh(new THREE.ExtrudeGeometry(rr(56,26,3),{depth:2.5,bevelEnabled:true,bevelThickness:.4,bevelSize:.4,bevelSegments:2}),mCap),i=new THREE.Mesh(new THREE.ExtrudeGeometry(rr(46,16,2),{depth:1.2,bevelEnabled:false}),new THREE.MeshStandardMaterial({color:0x3a4046,roughness:.6}));i.position.z=2.9;g.add(o);g.add(i);return g}
+function washM(){var g=new THREE.Group();g.add(mk(new THREE.CylinderGeometry(6.2,6.2,1.6,28),mSc,0,.8,0));g.add(mk(new THREE.CylinderGeometry(3.3,3.3,1.7,20),mSk,0,.8,0));return g}
+function plugM(){var g=new THREE.Group();g.add(mk(new THREE.CylinderGeometry(6,6,2,28),mBeech,0,1,0));return g}
+function icons(){if(ICN)return ICN;ICN={};try{var R2=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true}),sc=new THREE.Scene(),cm=new THREE.PerspectiveCamera(28,1,1,3000);R2.setPixelRatio(1);R2.setSize(120,120);sc.add(new THREE.HemisphereLight(0xffffff,0x778088,1.0));var dl2=new THREE.DirectionalLight(0xffffff,.9);dl2.position.set(60,120,90);sc.add(dl2);
+var M={brk:function(){return bkModel(0)},tbk:function(){return bkModel(1)},con:conM,nut:nutM,scr:function(){return scrM(16)},s20:function(){return scrM(20)},wsc:wscM,ft:ftM,cap:capM,wsh:washM,plg:plugM};
+Object.keys(M).forEach(function(k){var g=M[k]();sc.add(g);var b=new THREE.Box3().setFromObject(g),c=b.getCenter(new THREE.Vector3()),z=b.getSize(new THREE.Vector3()),d=Math.max(z.x,z.y,z.z)*2.7;cm.position.set(c.x+d*.62,c.y+d*.5,c.z+d*.75);cm.lookAt(c);R2.render(sc,cm);ICN[k]=R2.domElement.toDataURL('image/png');sc.remove(g)});try{R2.forceContextLoss()}catch(e2){}R2.dispose()}catch(e){ICN={}}return ICN}
+function ico(k){var u=icons()[k];if(u)return '<img src="'+u+'" width="56" height="56" style="flex:none" alt="">';return '<svg viewBox="0 0 40 40" width="38" height="38" style="flex:none;color:var(--ink)">'+IC[k]+'</svg>'}
+function renderHW(){var Bq=(LAST.st&&LAST.st.B)||{},A=scheme==='A',Nc=HWc.brk||0,Ni=HWc.con||0,Nt=HWc.tbk||0,nuts=HWc.nut||0,s16=HWc.scr||0,s20=HWc.s20||0,wsc=HWc.wsc||0;
+hw.innerHTML='<tr><th>名称 · 用在哪</th><th>用量 / 采购</th></tr>';HWR=[];
+[['角码（30 系列，每臂 1 孔，带 2 颗螺丝）','立柱–纵梁 '+(HWc.b_leg||0)+(HWc.b_beam?'；横梁端 '+HWc.b_beam:'')+(HWc.b_low?'；下横档端 '+HWc.b_low:''),Nc,Nc+2,'brk'],HWc.con?['内置连接件（内置角槽）',(HWc.c_beam?'横梁端 '+HWc.c_beam:'')+(HWc.c_beam&&HWc.c_low?'；':'')+(HWc.c_low?'下横档端 '+HWc.c_low:'')+(A?'（和榉木条冲突的横梁端改用）':''),Ni,Ni+2,'con']:null,['桌面固定角码（长圆孔）','纵梁内侧 '+(Nt-4)+' 个（每 400 一个）；拼缝横梁两侧 4 个',Nt,Nt+2,'tbk'],['M6 滑块螺母（T 型螺母，带弹片）','角码 2/个；桌面角码 1/个；内置连接件 1/个；榉木条 1/孔',nuts,sp(nuts),'nut'],['M6×16 内六角螺丝','角码的铝型材一侧',s16,sp(s16),'scr'],HWc.s20?['M6×20 内六角螺丝','内置连接件配套（长度以连接件说明为准）',s20,sp(s20),'s20']:null,['ST4.2×16 木螺丝','桌面角码固定木板',wsc,sp(wsc),'wsc'],Bq.on?['M6×'+Bq.len+' 内六角螺丝（榉木条）','每段上下端各 '+Bq.n+' 个孔：Ø'+Bq.bore+' 通孔 + Ø'+Bq.cb+'×'+Bq.cbd+' 沉孔',HWc.sst||0,sp(HWc.sst||0),'scr']:null,(Bq.on&&Bq.wash)?['M6 平垫圈（榉木条）','每颗螺丝 1 个',HWc.wsh||0,sp(HWc.wsh||0),'wsh']:null,(Bq.on&&Bq.plug)?['沉孔装饰木塞（榉木色）','每个沉孔 1 个，直径约 Ø'+(Bq.cb-.4),HWc.plg||0,sp(HWc.plg||0),'plg']:null,['M8 脚杯','每根立柱底端，端面中心孔攻 M8 牙；高度不计入桌高；稳定性不够可每根装 3 个',HWc.ft||0,HWc.ft||0,'ft'],['3060 端盖','前后纵梁两端',HWc.cap||0,HWc.cap||0,'cap']].forEach(function(r){if(!r)return;HWR.push(r);var tr=document.createElement('tr');tr.innerHTML='<td><div style="display:flex;gap:8px;align-items:center">'+ico(r[4])+'<div>'+r[0]+'<br><small>'+r[1]+'</small></div></div></td><td>'+r[2]+' / '+r[3]+'</td>';hw.appendChild(tr)});updHL()}
+var sd=document.getElementById('sdesc'),sa=document.getElementById('sa'),sb=document.getElementById('sb');
+function setS(s){scheme=s;sa.classList.toggle('on',s==='A');sb.classList.toggle('on',s==='B');sd.textContent=s==='A'?'以角码为主，型材不用加工；选了榉木条时，和木条冲突的横梁端改用内置连接件（这些位置型材端部要加工）。':'横梁、下横档接头用内置连接件：外观干净，但这些型材端部要加工；立柱–纵梁仍用角码。';build()}
+sa.onclick=function(){setS('A')};sb.onclick=function(){setS('B')};
+document.getElementById('hwv').onchange=function(){HW.visible=this.checked};
+var LIM={};
+var Eng=DeskEngine,LAST={st:null,d:null},HWd={},BP={n:2,e:15,g:30,len:30,bore:6.5,cb:13,cbd:8},mBeech=new THREE.MeshStandardMaterial({color:0xd9b98c,roughness:.65});
+function collect(){return{K:JSON.parse(JSON.stringify(K)),P:JSON.parse(JSON.stringify(P)),D:JSON.parse(JSON.stringify(DCS)),S:scheme,L:LNK,dc:(typeof dcOn!=='undefined'&&dcOn&&dcOn.checked)?1:0,B:Object.assign({},BP,{on:(function(){var b=document.getElementById('bs');return b?(b.checked?1:0):1})(),wash:(function(){var b=document.getElementById('bw');return b?(b.checked?1:0):1})(),plug:(function(){var b=document.getElementById('bg');return b&&b.checked?1:0})()})}}
+function lim(k,r){var i=k.indexOf('_'),g=k.slice(0,i),key=k.slice(i+1);if(g==='bp')g='bs';if(g==='pc'){var f=LIM[k];if(f){var a=f();return[a[0],Math.max(a[0],a[1])]}return[r[2],r[3]]}return Eng.limit(g,key,collect())||[r[2],r[3]]}
+function pushBack(st){Object.assign(K,st.K);Object.assign(P,st.P);Object.assign(DCS,st.D);BD.forEach(function(r){BP[r[1]]=st.B[r[1]]});[[KD],[PD],[DD],[BD]].forEach(function(t){t[0].forEach(function(r){if(r[5]){var o=t[0]===KD?K:t[0]===PD?P:t[0]===DD?DCS:BP;r[5](o[r[1]],true,true)}})});BD.forEach(function(r){r[6].disabled=r[7].disabled=!st.B.on});['bw','bg'].forEach(function(i){document.getElementById(i).disabled=!st.B.on});PD.forEach(function(r){var lk=(r[1]==='xL'||r[1]==='xM'||r[1]==='xR')?!!LNK:(r[1]==='x0'?!!(LNK&&st.B.on&&st.K.RW>0):false);if(r[1]==='xL'||r[1]==='xM'||r[1]==='xR'||r[1]==='x0')r[6].disabled=r[7].disabled=lk})}
+
+function mkRows(id,obj,defs){var box=document.getElementById(id);defs.forEach(function(r){var d=document.createElement('div');d.className='pr';var t=document.createElement('span');var rg=document.createElement('input');rg.type='range';var nb=document.createElement('input');nb.type='number';[rg,nb].forEach(function(e){e.step=r[4]});
+function sync(v,silent,raw){var L=lim(id+'_'+r[1],r);obj[r[1]]=raw?+v:Math.max(L[0],Math.min(L[1],+v||0));rg.min=nb.min=L[0];rg.max=nb.max=L[1];rg.value=nb.value=obj[r[1]];t.textContent=r[0]+'（'+L[0]+' – '+L[1]+'）';if(!silent)build()}
+rg.oninput=function(){sync(rg.value)};nb.onchange=function(){sync(nb.value)};sync(obj[r[1]],true);d.appendChild(t);d.appendChild(rg);d.appendChild(nb);box.appendChild(d);r.push(sync,rg,nb,function(){return obj[r[1]]})})}
+function clampAll(a){a.forEach(function(defs){defs.forEach(function(r){if(r[5])r[5](r[8](),true)})})}
+var KD=[['左板长 LW','LW',800,2200,5],['右板长 RW（0 = 单板）','RW',0,2200,5],['进深 D','D',400,900,5],['板厚 TH','TH',18,50,1],['桌高 H','H',600,900,5],['柱子缺口宽（沿左板长边）','NX',0,400,1],['柱子缺口深（沿进深）','NY',0,500,1]],PD=[['纵梁起点 x（距桌面左端）','x0',0,600,5],['纵梁长度','RL',1800,2985,5],['左立柱中心 x','xL',100,900,5],['中立柱中心 x','xM',900,2200,5],['右立柱中心 x','xR',1800,2985,5],['下横档离地高度','sh',100,400,5]],BD=[['每端孔数','n',1,3,1],['第 1 个孔离端头','e',10,40,1],['同一端两孔间距','g',20,60,1],['螺丝长度 M6×','len',20,40,1],['通孔直径 Ø','bore',6,7.5,.5],['沉孔直径 Ø','cb',11,16,.5],['沉孔深度','cbd',5,15,.5]];
+LIM.pc_X=function(){return[PS.W/2,K.LW+K.RW-PS.W/2]};LIM.pc_Z=function(){return[PS.D/2,K.D-PS.D/2]};
+mkRows('kc',K,KD);mkRows('pu',P,PD);mkRows('bp',BP,BD);
+var dcOn=document.getElementById('dcOn'),DD=[['宽 W','w',300,900,5],['深 D','d',300,600,5],['高 H','h',500,800,5],['左右位置（中心 x）','x',0,2985,5],['前后位置（中心距桌面前沿）','z',0,600,5]];
+mkRows('dc',DCS,DD);
+function dcUpd(){dcm.scale.set(DCS.w,DCS.h,DCS.d);dcm.position.set(DCS.x,DCS.h/2,-DCS.z);dcm.visible=dcOn.checked;if(dcl)DG.remove(dcl);dcl=tx('抽屉柜 '+DCS.w+'×'+DCS.d+'×'+DCS.h,'#8a6a3a',1.15);dcl.position.set(DCS.x,DCS.h+70,-DCS.z);dcl.visible=dcOn.checked;DG.add(dcl);chkRender()}
+dcOn.onchange=function(){dcUpd()};document.getElementById('dch').onclick=function(){if(DCS.need&&DCS.need>H){KD.filter(function(d){return d[1]==='H'})[0][5](DCS.need,true);build()}};
+function setAll(def,o0){for(var k in o0){def.filter(function(d){return d[1]===k})[0][5](o0[k],true)}build()}
+document.getElementById('rk').onclick=function(){setAll(KD,K0)};document.getElementById('rp').onclick=function(){setAll(PD,P0);LNK=1;document.getElementById('lk').checked=true;build()};
+document.getElementById('al').onclick=function(){var x0=P.xL-45;PD[0][5](x0,true);PD[1][5](P.xR+45-x0,true);build()};
+var hl=document.getElementById('hl'),HLS={};
+HGN.forEach(function(k){var l=document.createElement('label'),c=document.createElement('input'),t=document.createElement('span');c.type='checkbox';c.checked=HGR[k].visible;c.onchange=function(){HGR[k].visible=c.checked};HLS[k]={c:c,s:t};l.appendChild(c);l.appendChild(t);hl.appendChild(l)});
+function updHL(){if(!hl)return;HGN.forEach(function(k){HLS[k].s.textContent=' '+HGL[k]+' ×'+(HWc[k]||0)})}
+function hall(v){HGN.forEach(function(k){HGR[k].visible=v;HLS[k].c.checked=v});if(v){HW.visible=true;document.getElementById('hwv').checked=true}}
+document.getElementById('ha').onclick=function(){hall(true)};document.getElementById('hn').onclick=function(){hall(false)};
+document.getElementById('ex').onclick=async function(){var st=document.getElementById('exs');
+function q(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function row(a){return a.map(q).join(',')}
+var W=LW+RW,o=[],ks=Object.keys(bom).map(function(k){var p=k.split('|'),t=p[0],i=t.indexOf(' ');return{spec:t.slice(0,i),use:t.slice(i+1),len:+p[1],n:bom[k]}}).sort(function(a,b){return a.spec<b.spec?-1:a.spec>b.spec?1:b.len-a.len});
+o.push(row(['书桌方案清单']),row(['桌面','左板 '+LW+'×'+D+'×'+TH+' + 右板 '+RW+'×'+D+'×'+TH+'，总长 '+W]),row(['桌高',H]),row(['柱子缺口',NX+'×'+NY]),row(['连接方式',scheme==='A'?'方案A：角码为主（和榉木条冲突处用内置连接件）':'方案B：内置连接件']),row(['型材壁厚','2.0 mm']),(LAST.st.B&&LAST.st.B.on?row(['榉木条','每立柱 4 条 30×30；每段上下端各 '+LAST.st.B.n+' 个孔，Ø'+LAST.st.B.bore+' 通孔 + Ø'+LAST.st.B.cb+'×'+LAST.st.B.cbd+' 沉孔，M6×'+LAST.st.B.len+' 螺丝']):''),'',row(['【铝型材清单】']),row(['规格','用途','长度(mm)','数量','小计(m)']));
+var tot={};ks.forEach(function(k){var m=k.len*k.n/1000;tot[k.spec]=(tot[k.spec]||0)+m;o.push(row([k.spec,k.use,k.len,k.n,m.toFixed(2)]))});
+Object.keys(tot).sort().forEach(function(k){o.push(row([k+' 合计','','','',tot[k].toFixed(2)]))});
+o.push('',row(['【五金件清单】']),row(['名称','用在哪','用量','建议采购']));HWR.forEach(function(r){o.push(row([r[0],r[1],r[2],r[3]]))});
+if(drillRows().length>1){o.push('',row(['【榉木条打孔表】']));drillRows().forEach(function(r){o.push(row(r))})}
+o.push('',row(['【下料方案】','标准长度 '+(+document.getElementById('bl').value||6000)+' mm，锯口 '+(+document.getElementById('kf').value||0)+' mm']),row(['规格','第几根','切割组合(mm)','余料(mm)']));PLAN.forEach(function(p){p.bars.forEach(function(b,i){o.push(row([p.spec,i+1,b.items.map(function(x){return x.len}).join(' + '),b.left]))});p.bad.forEach(function(x){o.push(row([p.spec,'无法下料',x.len+' 超过标准长度','']))});o.push(row([p.spec+' 合计',p.bars.length+' 根','利用率 '+(p.bars.length?Math.round(p.used/(p.bars.length*p.L0)*100):0)+'%','']))});
+if(QT.lines.length){o.push('',row(['【报价估算】','项目','数量','单价','金额(元)']));QT.lines.forEach(function(l){o.push(row(['',l[0],l[1],l[2],l[3]]))});o.push(row(['','合计','','',QT.total.toFixed(2)]))}
+o.push('',row(['说明','数量按页面里实际画出的件数统计；规格以所购型材和配件的说明为准；设计仅供参考，未做结构强度计算。']));
+var r=await saveFile('desk-bom.csv','\ufeff'+o.join('\r\n'),'text/csv;charset=utf-8');st.textContent=r==='declined'?'已取消导出。':'已导出 desk-bom.csv'};
+document.getElementById('lk').onchange=function(){LNK=this.checked?1:0;build()};document.getElementById('bs').onchange=function(){build()};document.getElementById('bw').onchange=function(){build()};document.getElementById('bg').onchange=function(){build()};build();setS('A');
+var inArt=typeof claude!=='undefined';
+function cl(o){return JSON.parse(JSON.stringify(o))}
+function getState(){return{v:1,K:cl(K),P:cl(P),D:cl(DCS),S:scheme,L:LNK,dc:dcOn.checked?1:0,B:collect().B}}
+function setState(o){if(!o||o.v!==1)throw new Error('方案文件格式不对');[0,1].forEach(function(){[[KD,K,o.K],[PD,P,o.P],[DD,DCS,o.D]].forEach(function(t){for(var k in (t[2]||{})){var r=t[0].filter(function(d){return d[1]===k})[0];if(r)r[5](t[2][k],true)}})});LNK=o.L?1:0;document.getElementById('lk').checked=!!LNK;dcOn.checked=!!o.dc;document.getElementById('bs').checked=o.B?!!o.B.on:true;if(o.B){BD.forEach(function(r){if(o.B[r[1]]!=null)BP[r[1]]=o.B[r[1]]});document.getElementById('bw').checked=o.B.wash!==0;document.getElementById('bg').checked=!!o.B.plug}else{BD.forEach(function(r){BP[r[1]]=Eng.defaults().B[r[1]]});document.getElementById('bw').checked=true;document.getElementById('bg').checked=false}scheme=o.S==='B'?'B':'A';build();setS(scheme)}
+var LSK='desk3d.designs.v1';
+function lsGet(){try{return JSON.parse(localStorage.getItem(LSK)||'[]')}catch(e){return[]}}
+function lsSet(a){try{localStorage.setItem(LSK,JSON.stringify(a));return 1}catch(e){return 0}}
+function say(t){document.getElementById('dm').textContent=t}
+async function saveFile(name,data,mime){try{if(inArt&&claude.use){var d=await claude.use('downloads');if(d){await d.save({filename:name,data:data});return 'ok'}}}catch(e){if(e&&e.code==='declined')return 'declined'}var b=new Blob([data],{type:mime||'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);return 'ok'}
+function dlRender(){var box=document.getElementById('dl'),a=lsGet();box.innerHTML='';if(!a.length){box.textContent='还没有保存的方案';return}a.forEach(function(it){var d=document.createElement('div');d.className='it';var n=document.createElement('span');n.textContent=it.name;var l=document.createElement('button');l.textContent='载入';l.onclick=function(){try{setState(it.state);say('已载入：'+it.name)}catch(e){say(e.message)}};var x=document.createElement('button');x.textContent='删除';x.onclick=function(){lsSet(lsGet().filter(function(v){return v.id!==it.id}));dlRender()};d.appendChild(n);d.appendChild(l);d.appendChild(x);box.appendChild(d)})}
+document.getElementById('ds').onclick=function(){var nm=(document.getElementById('dn').value||'').trim()||'未命名方案',a=lsGet(),e=a.filter(function(v){return v.name===nm})[0];if(e){e.state=getState();e.t=Date.now()}else a.push({id:String(Date.now()),name:nm,t:Date.now(),state:getState()});say(lsSet(a)?'已保存到本机浏览器：'+nm:'保存失败：浏览器不允许本地存储');dlRender()};
+document.getElementById('dx').onclick=async function(){var r=await saveFile('desk-design.json',JSON.stringify(getState(),null,1),'application/json');say(r==='declined'?'已取消导出。':'已导出方案文件 desk-design.json')};
+var df=document.getElementById('df');document.getElementById('di').onclick=function(){df.click()};
+df.onchange=function(){var f=df.files&&df.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{setState(JSON.parse(r.result));say('已导入：'+f.name)}catch(e){say('导入失败：'+e.message)}};r.readAsText(f);df.value=''};
+
+var PLAN=[],QT={lines:[],total:0};
+function cutPlan(){PLAN=Eng.cutPlan(bom,+document.getElementById('bl').value||6000,+document.getElementById('kf').value||0)}
+function drawPlan(){var box=document.getElementById('cp');box.innerHTML='';PLAN.forEach(function(p){var d=document.createElement('div');d.className='sp';var tot=p.bars.length*p.L0,u=tot?Math.round(p.used/tot*100):0;d.textContent=p.spec+'：需 '+p.bars.length+' 根 '+p.L0+' mm，材料利用率 '+u+'%'+(p.bad.length?'；有 '+p.bad.length+' 段超过标准长度，无法下料':'');box.appendChild(d);p.bars.forEach(function(b,i){var e=document.createElement('div');e.className='bar';e.textContent='第 '+(i+1)+' 根：'+b.items.map(function(x){return x.len}).join(' + ')+'（余 '+b.left+'）';box.appendChild(e)})})}
+function prGet(){try{return JSON.parse(localStorage.getItem('desk3d.prices.v1')||'{}')}catch(e){return{}}}
+function updQuote(){var pr=prGet(),n=0;QT={lines:[],total:0};PLAN.forEach(function(p){var v=+pr['p:'+p.spec]||0,c=p.bars.length*p.L0/1000*v;if(v){QT.lines.push([p.spec+' 型材（按整根）',p.bars.length+' 根 × '+p.L0/1000+' m',v+' 元/m',c.toFixed(2)]);QT.total+=c}});
+var wlen=Eng.bomRows(bom).filter(function(r){return r.spec==='榉木条'}).reduce(function(a,r){return a+r.len*r.n},0),wv=+pr['w:榉木条']||0;if(wv&&wlen){var wc=wlen/1000*wv;QT.lines.push(['榉木条 30×30（按用量）',wlen/1000+' m',wv+' 元/m',wc.toFixed(2)]);QT.total+=wc}
+HWR.forEach(function(r){var v=+pr['h:'+r[0]]||0,c=r[3]*v;if(v){QT.lines.push([r[0],r[3]+' 个',v+' 元/个',c.toFixed(2)]);QT.total+=c}});
+document.getElementById('pt').textContent=QT.lines.length?'估算合计：'+QT.total.toFixed(2)+' 元（只含已填单价的项目，不含运费和加工费）':'填入单价后显示估算合计。'}
+function drawPrices(){var box=document.getElementById('pq');box.innerHTML='';var pr=prGet();function row(k,label,unit){var d=document.createElement('div');d.className='pl';var s=document.createElement('span');s.textContent=label;var i=document.createElement('input');i.type='number';i.min=0;i.step='any';i.value=pr[k]||'';i.placeholder=unit;i.oninput=function(){var o=prGet();if(i.value)o[k]=+i.value;else delete o[k];try{localStorage.setItem('desk3d.prices.v1',JSON.stringify(o))}catch(e){}updQuote()};d.appendChild(s);d.appendChild(i);box.appendChild(d)}
+function woodLen(){return Eng.bomRows(bom).filter(function(r){return r.spec==='榉木条'}).reduce(function(a,r){return a+r.len*r.n},0)}
+PLAN.forEach(function(p){row('p:'+p.spec,p.spec+' 型材','元/m')});if(woodLen())row('w:榉木条','榉木条 30×30','元/m');HWR.forEach(function(r){row('h:'+r[0],r[0].split('（')[0],'元/个')});updQuote()}
+function calcPlan(){cutPlan();drawPlan();drawPrices();drawSteps();drawDrill();applyExplode()}
+document.getElementById('bl').onchange=calcPlan;document.getElementById('kf').onchange=calcPlan;
+calcPlan();
+
+function bomRows(){return Eng.bomRows(bom)}
+function stepsList(){var st=LAST.st;st.S=scheme;st.dc=dcOn.checked?1:0;return Eng.steps(st,HWc,LAST.d)}
+function drawSteps(){var ol=document.getElementById('as');ol.innerHTML='';stepsList().forEach(function(t){var li=document.createElement('li');li.textContent=t;ol.appendChild(li)})}
+function sheetData(){var W=LW+RW,sum=[['项目','内容'],['桌面','左板 '+LW+'×'+D+'×'+TH+' + 右板 '+RW+'×'+D+'×'+TH+'，总长 '+W],['桌高',H],['柱子缺口',NX+'×'+NY],['连接方式',scheme==='A'?'方案A：全角码':'方案B：内置连接件'],['型材壁厚','2.0 mm'],['免责声明','仅供参考，未做结构强度计算；规格以所购件说明为准']],pr=[['规格','用途','长度(mm)','数量','小计(m)']],tot={};
+bomRows().forEach(function(k){var m=k.len*k.n/1000;tot[k.spec]=(tot[k.spec]||0)+m;pr.push([k.spec,k.use,k.len,k.n,+m.toFixed(2)])});Object.keys(tot).sort().forEach(function(s){pr.push([s+' 合计','','','',+tot[s].toFixed(2)])});
+var hw2=[['名称','用在哪','用量','建议采购']];HWR.forEach(function(r){hw2.push([r[0],r[1],r[2],r[3]])});
+var cut=[['规格','第几根','切割组合(mm)','余料(mm)']];PLAN.forEach(function(p){p.bars.forEach(function(b,i){cut.push([p.spec,i+1,b.items.map(function(x){return x.len}).join(' + '),b.left])});p.bad.forEach(function(x){cut.push([p.spec,'无法下料',x.len,''])});cut.push([p.spec+' 合计',p.bars.length+' 根','利用率 '+(p.bars.length?Math.round(p.used/(p.bars.length*p.L0)*100):0)+'%',''])});
+var q=[['项目','数量','单价','金额(元)']];QT.lines.forEach(function(l){q.push(l)});if(QT.lines.length)q.push(['合计','','',+QT.total.toFixed(2)]);
+if(LAST.st&&LAST.st.B&&LAST.st.B.on){var bb=LAST.st.B;sum.push(['榉木条','每立柱 4 条 30×30；每段上下端各 '+bb.n+' 个孔（第 1 个孔离端头 '+bb.e+'，孔距 '+bb.g+'），Ø'+bb.bore+' 通孔 + Ø'+bb.cb+'×'+bb.cbd+' 沉孔，M6×'+bb.len+' 螺丝'])}
+return{sum:sum,prof:pr,hw:hw2,cut:cut,quote:q,drill:drillRows(),steps:[['步骤']].concat(stepsList().map(function(t,i){return[(i+1)+'. '+t]}))}}
+document.getElementById('exx').onclick=async function(){var st=document.getElementById('exs');if(typeof XLSX==='undefined'){st.textContent='Excel 组件没有加载成功（需要能访问 cdnjs），请改用 CSV。';return}
+var d=sheetData(),wb=XLSX.utils.book_new();[['方案参数',d.sum],['型材清单',d.prof],['五金件清单',d.hw],['木条打孔表',d.drill],['下料方案',d.cut],['报价估算',d.quote],['装配步骤',d.steps]].filter(function(p){return p[0]!=='木条打孔表'||p[1].length>1}).forEach(function(p){XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(p[1]),p[0])});
+var r=await saveFile('desk-bom.xlsx',XLSX.write(wb,{bookType:'xlsx',type:'array'}),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');st.textContent=r==='declined'?'已取消导出。':'已导出 desk-bom.xlsx'};
+document.getElementById('exp').onclick=function(){var st=document.getElementById('exs'),d=sheetData(),img='';try{R.render(S,C);img=R.domElement.toDataURL('image/png')}catch(e){}
+function tb(rows){return '<table>'+rows.map(function(r,i){return '<tr>'+r.map(function(c){return(i?'<td>':'<th>')+String(c).replace(/&/g,'&amp;').replace(/</g,'&lt;')+(i?'</td>':'</th>')}).join('')+'</tr>'}).join('')+'</table>'}
+var h='<!doctype html><meta charset="utf-8"><title>书桌方案清单</title><style>body{font:13px/1.6 sans-serif;margin:24px;color:#111}h1{font-size:20px}h2{font-size:15px;margin:18px 0 6px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:3px 6px;text-align:left}img{max-width:100%}</style><h1>书桌方案清单</h1>'+(img?'<img src="'+img+'">':'')+'<h2>方案参数</h2>'+tb(d.sum)+'<h2>型材清单</h2>'+tb(d.prof)+'<h2>五金件清单</h2>'+tb(d.hw)+(d.drill.length>1?'<h2>木条打孔表</h2>'+tb(d.drill):'')+'<h2>下料方案</h2>'+tb(d.cut)+(d.quote.length>1?'<h2>报价估算</h2>'+tb(d.quote):'')+'<h2>装配步骤</h2>'+tb(d.steps)+'<p>设计结果仅供参考，未做结构强度计算。</p>';
+var w=window.open('','_blank');if(!w){st.textContent='浏览器拦截了新窗口：请允许弹窗，或改用 Excel / CSV 导出。';return}w.document.write(h);w.document.close();w.focus();setTimeout(function(){w.print()},400);st.textContent='已打开报告窗口：在打印对话框里选“另存为 PDF”。'};
+document.getElementById('pe').onclick=async function(){var r=await saveFile('desk-prices.json',JSON.stringify(prGet(),null,1),'application/json');document.getElementById('pt').textContent=r==='declined'?'已取消导出。':'已导出单价 desk-prices.json'};
+var pfl=document.getElementById('pf');document.getElementById('pi').onclick=function(){pfl.click()};
+pfl.onchange=function(){var f=pfl.files&&pfl.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result),m=prGet();for(var k in o)if(typeof o[k]==='number')m[k]=o[k];localStorage.setItem('desk3d.prices.v1',JSON.stringify(m));drawPrices();document.getElementById('pt').textContent='已导入单价'}catch(e){document.getElementById('pt').textContent='导入失败：'+e.message}};r.readAsText(f);pfl.value=''};
+var EXP=0;
+function applyExplode(){var k=EXP||0,off={'3090 立柱':[0,-170,0],'3060 纵梁(前)':[0,170,60],'3060 纵梁(后)':[0,170,-60],'3060 横梁':[0,90,0],'3090 横梁(两端)':[0,60,0],'3060 下横档':[0,-70,0],'3060 下横档(进深)':[0,-70,0]};
+frame.children.forEach(function(g){var u=g.userData;if(!u||!u.b)return;var o=off[u.tag]||[0,0,0];g.position.set(u.b[0]+o[0]*k,u.b[1]+o[1]*k,u.b[2]+o[2]*k)});top.position.y=240*k;HW.visible=!k&&document.getElementById('hwv').checked}
+document.getElementById('b8').onclick=function(){EXP=EXP?0:1;this.classList.toggle('on',!!EXP);applyExplode()};
+calcPlan();
+function drillRows(){var st=LAST.st,d=LAST.d,r=[['木条','长度(mm)','数量','孔位（从下端量，mm）','对应的槽','每孔']];if(!(st&&st.B&&st.B.on))return r;var B=st.B;Eng.drillPlan(st,d).forEach(function(q){r.push(['榉木条 30×30 '+q.face+(q.y0>0?'（起点离地 '+q.y0+'）':'（从地面起）'),q.L,q.qty,q.holes.map(function(h){return Math.round(h.off*10)/10}).join('、'),q.holes.map(function(h){return h.target}).join('、'),'Ø'+B.bore+' 通孔 + Ø'+B.cb+'×'+B.cbd+' 沉孔，孔在条宽正中'])});return r}
+function drawDrill(){var box=document.getElementById('dt');if(!box)return;var rows=drillRows();if(rows.length<2){box.textContent='未选用榉木条';return}var h='<table><tr>'+rows[0].slice(0,5).map(function(c){return'<th>'+c+'</th>'}).join('')+'</tr>';rows.slice(1).forEach(function(r){h+='<tr>'+r.slice(0,5).map(function(c){return'<td>'+c+'</td>'}).join('')+'</tr>'});box.innerHTML=h+'</table>'}
+var dsh=document.getElementById('dsh');if(inArt)dsh.style.display='none';
+dsh.onclick=function(){var enc=btoa(unescape(encodeURIComponent(JSON.stringify(getState())))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),u=location.href.split('#')[0]+'#d='+enc;if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(function(){say('分享链接已复制：打开即可看到同样的方案（只读副本，改动不会影响原方案）')},function(){prompt('复制这个链接',u)});else prompt('复制这个链接',u)};
+var TPL=[{n:'默认：2985 长桌（含柱子缺口）',K:{},P:{},dc:1},{n:'2985 长桌（无柱子缺口）',K:{NX:0,NY:0},P:{},dc:1},{n:'2400 书桌（无缺口，桌高 750）',K:{LW:1300,RW:1100,NX:0,NY:0,H:750},P:{x0:100,RL:2180},dc:0},{n:'单板桌 1400×700（无缺口，桌高 750）',K:{LW:1400,RW:0,D:700,NX:0,NY:0,H:750},P:{x0:100,RL:1200},dc:0},{n:'单板桌 1800×800（无缺口，桌高 750）',K:{LW:1800,RW:0,D:800,NX:0,NY:0,H:750},P:{x0:100,RL:1600},dc:0}];
+var tp=document.getElementById('tp');TPL.forEach(function(t,i){var o=document.createElement('option');o.value=i;o.textContent=t.n;tp.appendChild(o)});
+function applyTpl(i){var t=TPL[i];setState({v:1,K:Object.assign({},K0,t.K),P:Object.assign({},P0,t.P),D:{w:450,d:440,h:700,x:1276,z:300},S:'A',L:1,dc:t.dc});say('已应用模板：'+t.n)}
+document.getElementById('ta').onclick=function(){applyTpl(+tp.value)};
+dlRender();
+if(!inArt&&location.hash.indexOf('#d=')===0){try{var hs=location.hash.slice(3).replace(/-/g,'+').replace(/_/g,'/');while(hs.length%4)hs+='=';setState(JSON.parse(decodeURIComponent(escape(atob(hs)))));say('已载入分享的方案')}catch(e){say('分享链接无法解析')}}
+
+// 相机
+var tg=new THREE.Vector3(1492,380,-300),st={th:.55,ph:1.05,d:6800},V={};
+function view(){var s=Math.sin(st.ph);C.position.set(tg.x+st.d*s*Math.sin(st.th),tg.y+st.d*Math.cos(st.ph),tg.z+st.d*s*Math.cos(st.th));C.lookAt(tg)}
+var MIND=120,MAXD=25000;
+function zoomAt(f,cx,cy){var r=cv.getBoundingClientRect(),nd=Math.max(MIND,Math.min(MAXD,st.d*f)),s=nd/st.d;if(s===1)return;C.updateMatrixWorld();
+var nx=((cx-r.left)/r.width)*2-1,ny=-((cy-r.top)/r.height)*2+1,o=C.position.clone(),dir=new THREE.Vector3(nx,ny,.5).unproject(C).sub(o).normalize(),fw=tg.clone().sub(o).normalize(),den=dir.dot(fw);
+if(den>1e-6){var tt=tg.clone().sub(o).dot(fw)/den,p=o.clone().add(dir.multiplyScalar(tt));tg.copy(p.add(tg.clone().sub(p).multiplyScalar(s)))}
+tg.x=Math.max(-1500,Math.min(4500,tg.x));tg.y=Math.max(-300,Math.min(1600,tg.y));tg.z=Math.max(-1600,Math.min(900,tg.z));st.d=nd;view()}
+function centerView(){tg.set((LW+RW)/2,H/2,-D/2);view()}
+function focusAt(x){tg.set(x,LG/2,-D/2);st.d=2600;view()}
+function size(){var w=host.clientWidth,h=host.clientHeight;R.setSize(w,h);C.aspect=w/h;C.updateProjectionMatrix()}
+var dn=false,lx=0,ly=0,pan=false,pt={};
+var cv=R.domElement;
+cv.addEventListener('contextmenu',function(e){e.preventDefault()});
+cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);pt[e.pointerId]=[e.clientX,e.clientY];dn=true;pan=e.button===2||e.shiftKey;lx=e.clientX;ly=e.clientY});
+cv.addEventListener('pointerup',function(e){delete pt[e.pointerId];dn=false});
+cv.addEventListener('pointermove',function(e){if(!(e.pointerId in pt))return;var n=Object.keys(pt).length,px=pt[e.pointerId];
+if(n===2){var ids=Object.keys(pt),o=pt[ids[0]==e.pointerId?ids[1]:ids[0]];var d0=Math.hypot(px[0]-o[0],px[1]-o[1]);pt[e.pointerId]=[e.clientX,e.clientY];var d1=Math.hypot(e.clientX-o[0],e.clientY-o[1]);zoomAt(d0/d1,(e.clientX+o[0])/2,(e.clientY+o[1])/2);return}
+pt[e.pointerId]=[e.clientX,e.clientY];var dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;
+if(pan){var k=st.d/900;var r=new THREE.Vector3().setFromMatrixColumn(C.matrix,0),u=new THREE.Vector3().setFromMatrixColumn(C.matrix,1);tg.addScaledVector(r,-dx*k).addScaledVector(u,dy*k)}
+else{st.th-=dx*.006;st.ph=Math.max(.05,Math.min(Math.PI/2+.1,st.ph-dy*.006))}view()});
+cv.addEventListener('wheel',function(e){e.preventDefault();zoomAt(1+e.deltaY*.001,e.clientX,e.clientY)},{passive:false});cv.addEventListener('dblclick',function(e){zoomAt(.5,e.clientX,e.clientY)});
+function set(t,p,d){st.th=t;st.ph=p;st.d=d;tg.set(1492,380,-300);view()}
+var b=['b1','b2','b3','b4','b5','b6'].map(function(i){return document.getElementById(i)});
+b[0].onclick=function(){b[0].classList.toggle('on');top.visible=b[0].classList.contains('on')};
+b[1].onclick=function(){b[1].classList.toggle('on');var o=b[1].classList.contains('on');top.children.forEach(function(m){m.material.transparent=o;m.material.opacity=o?.18:1;m.material.needsUpdate=true})};
+b[2].onclick=function(){set(0,.02,4800)};b[3].onclick=function(){set(0,Math.PI/2,4600)};b[4].onclick=function(){set(.55,1.05,6800)};document.getElementById('f0').onclick=function(){centerView()};window.addEventListener('keydown',function(e){var t=e.target&&e.target.tagName;if(t==='INPUT'||t==='SELECT'||t==='TEXTAREA'||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='c'||e.key==='C')centerView()});document.getElementById('f1').onclick=function(){focusAt(P.xL)};document.getElementById('f2').onclick=function(){focusAt((LW+RW)/2)};document.getElementById('f3').onclick=function(){focusAt(P.xR)};b[5].onclick=function(){b[5].classList.toggle('on');DG.visible=b[5].classList.contains('on')};var tgb=document.getElementById('tg');tgb.onclick=function(){var h=document.querySelector('.wrap').classList.toggle('hide');tgb.textContent=h?'‹':'›';tgb.setAttribute('aria-expanded',h?'false':'true');size();view()};
+window.addEventListener('resize',function(){size();view()});
+size();view();(function loop(){R.render(S,C);requestAnimationFrame(loop)})();
+})();
+</script></body></html>
