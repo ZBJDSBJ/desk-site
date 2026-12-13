@@ -7,7 +7,7 @@ function defaults(){return{K:{LW:1605,RW:1380,D:600,TH:30,H:760,NX:183,NY:240,CW
 var ORD={kc:['LW','RW','D','TH','H','NX','NY'],pu:['x0','RL','xL','xM','xR','sh'],dc:['w','d','h','x','z'],bs:['n','e','g','len','bore','cb','cbd']};
 // 参数允许范围：由前置条件和已定参数推导
 function limit(grp,k,st){var K=st.K,P=st.P,Dc=st.D,W=K.LW+K.RW,e=P.x0+P.RL,r;
-if(grp==='kc')r={LW:[Math.max(800,K.NX+300),2200],RW:[0,2200],D:[Math.max(400,K.NY+200),900],TH:[18,50],H:[Math.max(600,K.TH+360),900],NX:[0,Math.min(400,K.LW-300)],NY:[0,Math.min(500,K.D-200)]}[k];
+if(grp==='kc')r={LW:[Math.max(800,K.NX+300),2200],RW:[0,2200],D:[Math.max(400,K.NY+200),900],TH:[18,50],H:[600,900],NX:[0,Math.min(400,K.LW-300)],NY:[0,Math.min(500,K.D-200)]}[k];
 else if(grp==='pu')r={x0:[Math.max(0,K.NX+20),Math.min(K.RW>0?K.LW-15:1e9,600,W-10-900)],RL:[Math.max(900,K.RW>0?K.LW+15-P.x0:0),W-10-P.x0],xL:[Math.max(K.NX+65,P.x0+45),e-45-780],xM:[P.xL+390,P.xR-390],xR:[P.xL+780,e-45],sh:[100,Math.max(150,K.H-K.TH-60-150)]}[k];
 else if(grp==='dc')r={w:[300,Math.min(900,W)],d:[300,K.D],h:[500,800],x:[Dc.w/2,W-Dc.w/2],z:[Dc.d/2,K.D-Dc.d/2]}[k];
 else if(grp==='bs')r={n:[1,3],e:[10,40],g:[20,60],len:[20,40],bore:[6,7.5],cb:[11,16],cbd:[5,15]}[k];
@@ -19,7 +19,7 @@ st.P.xL=st.P.x0+45;st.P.xR=st.P.x0+st.P.RL-45;st.P.xM=st.B.on?(st.K.RW>0?st.K.LW
 clampGroup(st,'dc',st.D);clampGroup(st,'bs',st.B);st.B.n=Math.round(st.B.n);st.B.wash=st.B.wash?1:0;st.B.plug=st.B.plug?1:0;st.B.on=st.B.on?1:0;return st}
 function holesOf(y0,y1,B){var a=[],o=[],i;for(i=0;i<B.n;i++){a.push(y0+B.e+i*B.g);a.push(y1-B.e-i*B.g)}a.sort(function(x,y){return x-y});a.forEach(function(v){if(!o.length||v-o[o.length-1]>=10)o.push(v)});return o}
 // 木条孔位：每个孔后面是什么槽（立柱的竖槽 / 纵梁的横槽），以及孔位是否开对
-function holeTarget(y,d){var LG=d.LG;if(y<LG-8)return'立柱槽';if(Math.abs(y-(LG+15))<1.5)return'纵梁下槽';if(Math.abs(y-(LG+45))<1.5)return'纵梁上槽';return'未对准'}
+function holeTarget(y,d){var LG=d.LG;if(y<=LG-8)return'立柱槽';if(Math.abs(y-(LG+15))<1.5)return'纵梁下槽';if(Math.abs(y-(LG+45))<1.5)return'纵梁上槽';return'未对准'}
 function drillPlan(st,d){var g={};d.strips.forEach(function(q){var k=q.face+'|'+q.y0+'|'+q.y1;if(!g[k])g[k]={face:q.face,L:q.L,y0:q.y0,y1:q.y1,qty:0,holes:q.holes.map(function(y){return{off:y-q.y0,abs:y,target:holeTarget(y,d)}})};g[k].qty++});return Object.keys(g).map(function(k){return g[k]}).sort(function(a,b){return a.face<b.face?-1:a.face>b.face?1:b.L-a.L})}
 function holeProblems(st,d){var o=[],seen={},LG=d.LG;d.strips.forEach(function(q){q.holes.forEach(function(y){var m=null;
 if(Math.abs(y-LG)<8)m='孔位（离地 '+Math.round(y)+'）正好在立柱和纵梁的接缝处，离接缝不到 8 mm';
